@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "OFF.Ai — AI Digital Assistant",
+  "short_name": "OFF.Ai",
+  "description": "OFF.Ai — AI Digital Assistant — Roman Urdu, Urdu, Pashto & English AI assistant with live voice conversation, offline voice notes translator, 4K studio photo enhancer, 6-layer payment fraud detector, smart notes, and tasks.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "theme_color": "#0b0305",
+  "background_color": "#0b0305",
+  "categories": ["productivity", "utilities", "education"],
+  "icons": [
+    { "src": "./pwa-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./pwa-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./pwa-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Chat",
+      "short_name": "Chat",
+      "description": "Open OFF.Ai chat assistant",
+      "url": "./?view=chat",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Translator",
+      "short_name": "Translator",
+      "description": "Open voice notes and translator",
+      "url": "./?view=voice-notes",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Payment Check",
+      "short_name": "Verify",
+      "description": "Scan payment receipt for fraud",
+      "url": "./?view=payment-check",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

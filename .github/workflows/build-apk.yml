@@ -1,0 +1,102 @@
+name: Build OFF.Ai Android APK
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install web dependencies
+        run: npm ci || npm install --legacy-peer-deps
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Install Capacitor temporarily
+        run: npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Add Android platform
+        run: npx cap add android && npx cap sync android
+
+      - name: Resize red OFF.Ai icons into mipmap folders
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick > /dev/null
+          SRC="public/pwa-512x512.png"
+          MASK="public/pwa-maskable-512x512.png"
+          declare -A SIZES=( ["mdpi"]=48 ["hdpi"]=72 ["xhdpi"]=96 ["xxhdpi"]=144 ["xxxhdpi"]=192 )
+          declare -A FGSIZES=( ["mdpi"]=108 ["hdpi"]=162 ["xhdpi"]=216 ["xxhdpi"]=324 ["xxxhdpi"]=432 )
+          for DENSITY in "${!SIZES[@]}"; do
+            DIR="android/app/src/main/res/mipmap-$DENSITY"
+            mkdir -p "$DIR"
+            SZ="${SIZES[$DENSITY]}"
+            FG="${FGSIZES[$DENSITY]}"
+            convert "$SRC" -background "#0b0305" -alpha remove -resize "${SZ}x${SZ}" "$DIR/ic_launcher.png"
+            convert "$SRC" -background "#0b0305" -alpha remove -resize "${SZ}x${SZ}" \( +clone -threshold -1 -negate -fill white -draw "circle $((SZ/2)),$((SZ/2)) $((SZ/2)),0" \) -alpha off -compose CopyOpacity -composite "$DIR/ic_launcher_round.png"
+            convert "$MASK" -background "#0b0305" -alpha remove -resize "${FG}x${FG}" "$DIR/ic_launcher_foreground.png"
+          done
+          VALUES="android/app/src/main/res/values"
+          mkdir -p "$VALUES"
+          cat > "$VALUES/ic_launcher_background.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#0b0305</color>
+          </resources>
+          XML
+
+      - name: Configure Android permissions & screen orientation
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(p, "utf8");
+            const perms = [
+              "android.permission.INTERNET",
+              "android.permission.ACCESS_NETWORK_STATE",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+              "android.permission.CAMERA"
+            ];
+            for (const perm of perms) {
+              if (!xml.includes(perm)) {
+                xml = xml.replace("<application", `<uses-permission android:name="${perm}" />\n    <application`);
+              }
+            }
+            if (!xml.includes("android:screenOrientation")) {
+              xml = xml.replace("<activity", `<activity android:screenOrientation="fullUser"`);
+            }
+            fs.writeFileSync(p, xml);
+          '
+
+      - name: Build Debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Rename and upload APK artifact
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk OFF.Ai.apk
+
+      - name: Upload OFF.Ai.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: OFF.Ai-APK
+          path: OFF.Ai.apk

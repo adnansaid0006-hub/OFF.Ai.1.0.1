@@ -1,0 +1,11 @@
+{
+  "name": "OFF.Ai PROJECT",
+  "description": "OFF.Ai Digital Assistant — strict Roman Urdu & multilingual AI chat, offline voice notes with PDF/DOCX export, JazzCash/EasyPaisa fake screenshot detector, face-preserving 4K image enhancer, smart notes, tasks, and Hi Mister wake word voice mode.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

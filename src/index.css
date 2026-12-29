@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  --th-bg: #0b0305;
+  --th-bg-elevated: #14070b;
+  --th-surface: rgba(255, 255, 255, 0.045);
+  --th-surface-strong: rgba(255, 255, 255, 0.08);
+  --th-sidebar: #0e0407;
+  --th-text: #f8f1f3;
+  --th-muted: #b89ea6;
+  --th-border: rgba(255, 255, 255, 0.1);
+  --th-ring: rgba(244, 63, 94, 0.45);
+  --th-accent: #e11d48;
+  --th-accent-2: #fb7185;
+  --th-accent-soft: rgba(225, 29, 72, 0.16);
+  --th-accent-text: #fda4af;
+  --th-on-accent: #ffffff;
+  --th-on-gradient: #0f172a;
+  --th-gradient: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #fb7185 100%);
+  --th-canvas-glow: radial-gradient(circle at 75% 12%, rgba(225, 29, 72, 0.14), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(159, 18, 57, 0.11), transparent 42%);
+  --th-scrollbar: rgba(255, 255, 255, 0.18);
+  --th-badge-ok: #34d399;
+  --th-badge-warn: #fbbf24;
+  --th-badge-bad: #fb7185;
+  --th-badge-info: #93c5fd;
+  --th-input-bg: rgba(255, 255, 255, 0.055);
+  --th-composer-bg: rgba(20, 8, 12, 0.88);
+}
+
+/* Global 28-Font Style Engine */
+html,
+body,
+#root,
+button,
+input,
+textarea,
+select,
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+label,
+div {
+  font-family: var(--app-font-family);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--th-bg);
+  color: var(--th-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.app-canvas {
+  background-color: var(--th-bg);
+  background-image: var(--th-canvas-glow);
+  color: var(--th-text);
+}
+
+/* User message: NO box, background, border, or shadow */
+.user-msg-plain {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: var(--th-text);
+  text-align: right;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: min(82%, 42rem);
+  margin-left: auto;
+  word-break: break-word;
+}
+
+/* Clean scrollbars synced to theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--th-scrollbar) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--th-scrollbar);
+  border-radius: 9999px;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--th-ring);
+  outline-offset: 2px;
+}
+
+/* Light-theme high-contrast utilities */
+html:not(.dark) {
+  --th-badge-ok: #047857;
+  --th-badge-warn: #b45309;
+  --th-badge-bad: #be123c;
+  --th-badge-info: #4338ca;
+}
+
+/* Crisp Urdu / Pashto RTL rendering */
+.rtl-script {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+  line-height: 1.95;
+}
+
+/* Composer pill backdrop */
+.composer-pill {
+  background-color: var(--th-composer-bg);
+  border: 1px solid var(--th-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Smooth rotation ring for live voice */
+@keyframes offai-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.offai-ring-spin {
+  animation: offai-spin-slow 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offai-ring-spin {
+    animation: none;
+  }
+}
+
+/* Safe area bottom padding for notched mobile devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.35rem, env(safe-area-inset-top));
+}

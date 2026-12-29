@@ -1,0 +1,14 @@
+{
+	"appId": "com.offai.assistant",
+	"appName": "OFF.Ai",
+	"webDir": "dist",
+	"backgroundColor": "#0b0305",
+	"android": {
+		"backgroundColor": "#0b0305",
+		"allowMixedContent": false,
+		"captureInput": true
+	},
+	"server": {
+		"androidScheme": "https"
+	}
+}

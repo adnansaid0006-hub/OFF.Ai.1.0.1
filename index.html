@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>OFF.Ai — AI Digital Assistant</title>
+    <meta name="description" content="OFF.Ai Digital Assistant — strict Roman Urdu & multilingual AI chat, offline voice notes with PDF/DOCX export, JazzCash/EasyPaisa fake screenshot detector, face-preserving 4K image enhancer, smart notes, tasks, and Hi Mister wake word voice mode." />
+    <meta property="og:title" content="OFF.Ai — AI Digital Assistant" />
+    <meta property="og:description" content="Strict Roman Urdu & multilingual AI assistant with live voice, offline voice notes translator, 4K studio photo enhancer, 6-layer payment fraud detector, smart notes, and tasks." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0305" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="OFF.Ai" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+
+    <!-- Preconnect & preload 28-Font Style Engine Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lato:wght@400;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Boot script to restore saved theme & font immediately with zero flash -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('offai_settings_v5');
+          var s = raw ? JSON.parse(raw) : {};
+          var theme = s.theme || 'red';
+          var lightThemes = ['light', 'sakura', 'mint', 'lavender', 'sand'];
+          var isLight = lightThemes.indexOf(theme) !== -1;
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          if (isLight) {
+            root.classList.remove('dark');
+          } else {
+            root.classList.add('dark');
+          }
+          var fontMap = {
+            'plus-jakarta-sans': '"Plus Jakarta Sans", system-ui, sans-serif',
+            'candara': 'Candara, "Optima", "Segoe UI", sans-serif',
+            'inter': '"Inter", system-ui, sans-serif',
+            'poppins': '"Poppins", system-ui, sans-serif',
+            'roboto': '"Roboto", system-ui, sans-serif',
+            'open-sans': '"Open Sans", system-ui, sans-serif',
+            'montserrat': '"Montserrat", system-ui, sans-serif',
+            'lato': '"Lato", system-ui, sans-serif',
+            'nunito': '"Nunito", system-ui, sans-serif',
+            'raleway': '"Raleway", system-ui, sans-serif',
+            'ubuntu': '"Ubuntu", system-ui, sans-serif',
+            'quicksand': '"Quicksand", system-ui, sans-serif',
+            'lucida-handwriting': '"Lucida Handwriting", "Apple Chancery", "Caveat", cursive',
+            'dancing-script': '"Dancing Script", cursive',
+            'pacifico': '"Pacifico", cursive',
+            'caveat': '"Caveat", cursive',
+            'great-vibes': '"Great Vibes", cursive',
+            'comic-neue': '"Comic Neue", cursive',
+            'times-new-roman': '"Times New Roman", Times, Georgia, serif',
+            'georgia': 'Georgia, serif',
+            'garamond': 'Garamond, "EB Garamond", Georgia, serif',
+            'palatino': '"Palatino Linotype", "Book Antiqua", Palatino, serif',
+            'merriweather': '"Merriweather", Georgia, serif',
+            'playfair-display': '"Playfair Display", Georgia, serif',
+            'lora': '"Lora", Georgia, serif',
+            'jetbrains-mono': '"JetBrains Mono", ui-monospace, monospace',
+            'courier-new': '"Courier New", Courier, monospace',
+            'noto-nastaliq-urdu': '"Noto Nastaliq Urdu", serif'
+          };
+          var fontKey = s.font || 'plus-jakarta-sans';
+          root.style.setProperty('--app-font-family', fontMap[fontKey] || fontMap['plus-jakarta-sans']);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
